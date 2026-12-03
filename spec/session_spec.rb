@@ -15,41 +15,31 @@ describe CampactUserService::Session do
 
       expect(subject.account_id).to eq('189b6864-d58a-4f49-8370-4ae0b854a40e')
     end
-  end
 
-  describe '#has_soft_login_session?' do
-    it 'should be true where permission level is limited' do
+    it 'should be nil when sessions API returns 404' do
       stub_request(:get, 'https://test.com/v1/sessions')
         .with(headers: {'Cookie' => "cus-session=#{session_id};"})
-        .to_return(body: {permission_level: 'limited'}.to_json)
+        .to_return(status: 404)
 
-      expect(subject.has_soft_login_session?).to be_truthy
-    end
-
-    it 'should be false where permission level is full' do
-      stub_request(:get, 'https://test.com/v1/sessions')
-        .with(headers: {'Cookie' => "cus-session=#{session_id};"})
-        .to_return(body: {permission_level: 'full'}.to_json)
-
-      expect(subject.has_soft_login_session?).to be_falsey
+      expect(subject.account_id).to be_nil
     end
   end
 
-  describe '#has_hard_login_session?' do
-    it 'should be true where permission level is full' do
+  describe '#logged_in?' do
+    it 'should be true when sessions API returns 200' do
       stub_request(:get, 'https://test.com/v1/sessions')
         .with(headers: {'Cookie' => "cus-session=#{session_id};"})
-        .to_return(body: {permission_level: 'full'}.to_json)
+        .to_return(body: {account_id: '189b6864-d58a-4f49-8370-4ae0b854a40e'}.to_json)
 
-      expect(subject.has_hard_login_session?).to be_truthy
+      expect(subject.logged_in?).to be_truthy
     end
 
-    it 'should be false where permission level is limited' do
+    it 'should be false when sessions API returns 404' do
       stub_request(:get, 'https://test.com/v1/sessions')
         .with(headers: {'Cookie' => "cus-session=#{session_id};"})
-        .to_return(body: {permission_level: 'limited'}.to_json)
+        .to_return(status: 404)
 
-      expect(subject.has_hard_login_session?).to be_falsey
+      expect(subject.logged_in?).to be_falsey
     end
   end
 

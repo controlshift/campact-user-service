@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Breaking changes
+- In `CampactUserService::Session`, the `#has_soft_login_session?` and `#has_hard_login_session?` methods have been removed.
+
+### Features
+- `CampactUserService::Session` now has `#logged_in?`, indicating whether the session was found.
+
 ## [4.3.4] - 2026-11-16
 
 ### Dependency updates
