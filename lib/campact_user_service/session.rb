@@ -9,7 +9,11 @@ module CampactUserService
     end
 
     def account_id
-      session["account_id"]
+      logged_in? ? session["account_id"] : nil
+    end
+
+    def logged_in?
+      !session.nil?
     end
 
     def has_soft_login_session?
@@ -27,7 +31,8 @@ module CampactUserService
     private
 
     def session
-      @session_info ||= (client.get_request('/v1/sessions', cookies: {session_cookie_name => session_id}) || {})
+      # Will be a hash if the response status was 200, nil if it was 404
+      @session_info ||= client.get_request('/v1/sessions', cookies: {session_cookie_name => session_id})
     end
   end
 end
