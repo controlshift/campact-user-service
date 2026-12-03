@@ -43,42 +43,6 @@ describe CampactUserService::Session do
     end
   end
 
-  describe '#has_soft_login_session?' do
-    it 'should be true where permission level is limited' do
-      stub_request(:get, 'https://test.com/v1/sessions')
-        .with(headers: {'Cookie' => "cus-session=#{session_id};"})
-        .to_return(body: {permission_level: 'limited'}.to_json)
-
-      expect(subject.has_soft_login_session?).to be_truthy
-    end
-
-    it 'should be false where permission level is full' do
-      stub_request(:get, 'https://test.com/v1/sessions')
-        .with(headers: {'Cookie' => "cus-session=#{session_id};"})
-        .to_return(body: {permission_level: 'full'}.to_json)
-
-      expect(subject.has_soft_login_session?).to be_falsey
-    end
-  end
-
-  describe '#has_hard_login_session?' do
-    it 'should be true where permission level is full' do
-      stub_request(:get, 'https://test.com/v1/sessions')
-        .with(headers: {'Cookie' => "cus-session=#{session_id};"})
-        .to_return(body: {permission_level: 'full'}.to_json)
-
-      expect(subject.has_hard_login_session?).to be_truthy
-    end
-
-    it 'should be false where permission level is limited' do
-      stub_request(:get, 'https://test.com/v1/sessions')
-        .with(headers: {'Cookie' => "cus-session=#{session_id};"})
-        .to_return(body: {permission_level: 'limited'}.to_json)
-
-      expect(subject.has_hard_login_session?).to be_falsey
-    end
-  end
-
   describe '#destroy' do
     it 'should perform DELETE request' do
       stub_request(:delete, 'https://test.com/v1/sessions')

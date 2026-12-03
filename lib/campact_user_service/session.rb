@@ -16,14 +16,6 @@ module CampactUserService
       !session.nil?
     end
 
-    def has_soft_login_session?
-      session["permission_level"] == 'limited'
-    end
-
-    def has_hard_login_session?
-      session["permission_level"] == 'full'
-    end
-
     def destroy
       client.delete_request('/v1/sessions', cookies: {session_cookie_name => session_id})
     end
