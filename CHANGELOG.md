@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [5.0.0] - 2026-12-03
+
 ### Breaking changes
 - In `CampactUserService::Session`, the `#has_soft_login_session?` and `#has_hard_login_session?` methods have been removed.
 
