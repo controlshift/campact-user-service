@@ -19,7 +19,11 @@ module CampactUserService
     end
 
     def destroy
-      client.delete_request('/v1/sessions', cookies: {session_cookie_name => session_id})
+      succeeded = client.delete_request('/v1/sessions', cookies: {session_cookie_name => session_id})
+
+      @session_info = nil
+
+      return succeeded
     end
 
     private
